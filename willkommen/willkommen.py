@@ -11,11 +11,13 @@ from redbot.core.bot import Red  # pyright: ignore[reportMissingImports]
 
 
 GUILD_ID = 1198649628787212458
-MEMBER_ROLE_ID = 1198654521354764449
-ENTRY_ROLE_ID = 1199022986955603999
-FRIEND_ROLE_ID = 1206903378014380063
+MEMBER_ROLE_ID = 1507736702850961438
+STALLBESUCHER_ROLE_ID = 1507737015938977844
+HERDENGENOSSE_ROLE_ID = 1507736781154549891
+MISSIONSVERWALTER_ROLE_ID = 1507737469389635716
 ELEVATED_MEMBER_ROLE_IDS = frozenset(
     {
+        MISSIONSVERWALTER_ROLE_ID,
         1198652183546175589,
         1497703714780352733,
         1198652039312453723,
@@ -197,7 +199,7 @@ class Willkommen(commands.Cog):
         before_role_ids = {role.id for role in before.roles}
         after_role_ids = {role.id for role in after.roles}
         member_role_added = MEMBER_ROLE_ID not in before_role_ids and MEMBER_ROLE_ID in after_role_ids
-        friend_role_added = FRIEND_ROLE_ID not in before_role_ids and FRIEND_ROLE_ID in after_role_ids
+        friend_role_added = HERDENGENOSSE_ROLE_ID not in before_role_ids and HERDENGENOSSE_ROLE_ID in after_role_ids
         if not member_role_added and not friend_role_added:
             return
 
@@ -231,7 +233,7 @@ class Willkommen(commands.Cog):
         record["last_member_role_received_at"] = now
 
         is_welcome_back = (
-            FRIEND_ROLE_ID in role_ids
+            HERDENGENOSSE_ROLE_ID in role_ids
             or record.get("previous_status") in {"friend", "former_member"}
             or record.get("member_history", {}).get("was_former_member", False)
             or record.get("member_history", {}).get("friend_status_count", 0) > 0
@@ -348,7 +350,7 @@ class Willkommen(commands.Cog):
             role_ids = {role.id for role in member.roles}
             has_member_role = MEMBER_ROLE_ID in role_ids
             has_elevated_role = bool(role_ids & ELEVATED_MEMBER_ROLE_IDS)
-            has_friend_role = FRIEND_ROLE_ID in role_ids
+            has_friend_role = HERDENGENOSSE_ROLE_ID in role_ids
             if not has_member_role and not has_elevated_role and not has_friend_role:
                 continue
 
@@ -381,8 +383,8 @@ class Willkommen(commands.Cog):
 
     @staticmethod
     def _previous_status(role_ids: set[int]) -> str:
-        if FRIEND_ROLE_ID in role_ids:
+        if HERDENGENOSSE_ROLE_ID in role_ids:
             return "friend"
-        if ENTRY_ROLE_ID in role_ids:
+        if STALLBESUCHER_ROLE_ID in role_ids:
             return "entry"
         return "unknown"
