@@ -22,3 +22,13 @@ Der gemeinsame Verlauf vor der Repo-Trennung steht weiterhin im Archiv unter [`.
 - AKTIV: `V1 KUHMUH_RULEBOOK.md` §4 neu gefasst: kein Sync im Code, Sync nur manuell per `[p]slash sync <GUILD_ID>`, Command-Namen sind stabil.
 - Validierung: `ruff check --select F` vorher/nachher verglichen, keine neuen Befunde (5 bestehende bleiben); Grep findet keine `tree.sync`/`add_command`/`remove_command`-Aufrufe mehr.
 - Offen: Runtime nicht getestet. Nach Deploy einmalig `[p]slash sync <GUILD_ID>` mit allen geladenen Cogs, danach Command-IDs vor/nach Neustart vergleichen. Berechtigungen für `/gruppensuche` einmalig neu setzen.
+
+## 02.12.2026, 16:01:35 +01:00
+
+- AKTIV: Ping-Rollen und empfohlene AK/VK-Werte in `gruppensuche_test/GruppensucheModule.py` und `gruppensuche/GruppensucheModule.py` angepasst.
+  - `ROLE_NORMAL_ID`: `1424768638157852682` (Rolle existiert nicht mehr) → `1424769286790054050` (bisherige Schwer-Rolle).
+  - `ROLE_SCHWER_ID`: `1424769286790054050` → `1577691819238629537` (neue Rolle).
+  - `AKVK_NORMAL`: `"301 / 385"` → `"330 / 401"` (bisheriger Schwer-Wert).
+  - `AKVK_SCHWER`: `"330 / 401"` → `"395 / 450"` (neu).
+  - Alle weiteren Verwendungen greifen über die Konstanten; Command-Namen und Datenformat unverändert.
+- Validierung: `python -m py_compile` für beide Module fehlerfrei. Runtime nicht getestet.
